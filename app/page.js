@@ -196,13 +196,7 @@ const submit = async () => {
   });
   setSubmitted(true);
 };
-```
 
-Salvează cu **Cmd+S** apoi în Terminal:
-```
-git add .
-git commit -m "adaug formspree"
-git push
   const toggleFaq = (i) => setOpenFaq(openFaq === i ? null : i);
 
   return (
