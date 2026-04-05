@@ -187,7 +187,22 @@ export default function App() {
   const [openFaq, setOpenFaq] = useState(null);
 
   const update = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-  const submit = () => { if (!form.name || !form.business || !form.email) return; setSubmitted(true); };
+const submit = async () => {
+  if (!form.name || !form.business || !form.email) return;
+  await fetch("https://formspree.io/f/xpqooeyd", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(form),
+  });
+  setSubmitted(true);
+};
+```
+
+Salvează cu **Cmd+S** apoi în Terminal:
+```
+git add .
+git commit -m "adaug formspree"
+git push
   const toggleFaq = (i) => setOpenFaq(openFaq === i ? null : i);
 
   return (
